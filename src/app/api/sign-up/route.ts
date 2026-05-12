@@ -38,10 +38,11 @@ export async function POST(request: Request) {
         );
       } else {
         const hashedPassword = await bcrypt.hash(password, 10);
-        existingUserByEmail.password = hashedPassword;
-        existingUserByEmail.verifyCode = verifyCode;
-        existingUserByEmail.verifyCodeExpiry = new Date(Date.now() + 3600000);
-        await existingUserByEmail.save();
+        existingUserByEmail.username = username;
+existingUserByEmail.password = hashedPassword;
+existingUserByEmail.verifyCode = verifyCode;
+existingUserByEmail.verifyCodeExpiry = new Date(Date.now() + 3600000);
+await existingUserByEmail.save();
       }
     } else {
       const hashedPassword = await bcrypt.hash(password, 10);
